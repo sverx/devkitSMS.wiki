@@ -103,3 +103,47 @@ Note: sprites can only use the tiles defined in either half of the VRAM. You can
     SMS_useFirstHalfTilesforSprites (bool usefirsthalf)
 
 that you would probably call just once in the beginning of your program. If you don't do that, sprites will be referring to tiles in the second part of VRAM.
+
+### Reading input
+
+Attached to your Master System you've got one (or possibly two) controllers. The library will poll the state of the keys as long as the screen is on, and you can easily check the states of the keys by using the four functions
+
+    SMS_getKeysStatus (void)
+    SMS_getKeysPressed (void)
+    SMS_getKeysHeld (void)
+    SMS_getKeysReleased (void)
+
+in detail: the first returns the current state of the keys on both controllers, the second returns which keys were pressed since last check, the third which keys are held pressed and the last one which keys that were previously pressed are now released. The returned value is a mask which you have to bit-compare against the defined constants that follow:
+
+    #define PORT_A_KEY_UP           0x0001
+    #define PORT_A_KEY_DOWN         0x0002
+    #define PORT_A_KEY_LEFT         0x0004
+    #define PORT_A_KEY_RIGHT        0x0008
+    #define PORT_A_KEY_1            0x0010
+    #define PORT_A_KEY_2            0x0020
+    #define PORT_A_KEY_START        PORT_A_KEY_1    /* handy alias */
+    #define PORT_B_KEY_UP           0x0040
+    #define PORT_B_KEY_DOWN         0x0080
+    #define PORT_B_KEY_LEFT         0x0100
+    #define PORT_B_KEY_RIGHT        0x0200
+    #define PORT_B_KEY_1            0x0400
+    #define PORT_B_KEY_2            0x0800
+    #define PORT_B_KEY_START        PORT_B_KEY_1    /* handy alias */
+
+If you plan on reading a Genesis/MegaDrive pad connected to the first controller port (port A) you can also call the following functions to read the state of the additional keys, the keys which are present on a Genesis/MegaDrive pad that aren't present on the Master System pad (thus the 'A' key, the 'Start' key and the 'X','Y','Z' and 'Mode' key if you're using a so called "6-buttons" pad)
+
+    SMS_getMDKeysStatus (void)
+    SMS_getMDKeysPressed (void)
+    SMS_getMDKeysHeld (void)
+    SMS_getMDKeysReleased (void)
+
+again, you have to bit-compare the returned values with the handy defines
+
+    #define PORT_A_MD_KEY_Z         0x0001
+    #define PORT_A_MD_KEY_Y         0x0002
+    #define PORT_A_MD_KEY_X         0x0004
+    #define PORT_A_MD_KEY_MODE      0x0008
+    #define PORT_A_MD_KEY_A         0x0010
+    #define PORT_A_MD_KEY_START     0x0020
+
+(support for a second Genesis/MegaDrive pad in port B is still missing)
