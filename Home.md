@@ -1,5 +1,6 @@
 ## Welcome to the devkitSMS wiki!
-## How devkitSMS/SMSlib works. A small journey into functions and functionalities.
+## How devkitSMS/SMSlib works.
+## A small journey into functions and functionalities.
 
 ### (short) Introduction
 The SEGA Master System and its portable brother, the SEGA Game Gear, are 8-bit machines powered by two hearts.
