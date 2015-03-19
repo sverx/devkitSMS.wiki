@@ -40,3 +40,50 @@ done that, you can finally turn on the screen, using the macro
 
     SMS_displayOn()
 
+of course you might want to redefine a single color. You could then use
+
+    SMS_setBGPaletteColor (unsigned char entry, unsigned char color)
+    SMS_setSpritePaletteColor (unsigned char entry, unsigned char color)
+
+and the following functions will scroll the background horizontally and/or vertically (yes, the VDP can do that!)
+
+    SMS_setBGScrollX (int scrollX)
+    SMS_setBGScrollY (int scrollY)
+
+### How to sync with screen / a.k.a. "Your endless 'while' loop"
+
+In your code you'll want to sync what's going on in the game with the screen refresh so that you actually make changes happen between one frame and the next one. This is generally achieved by a while loop that lasts forever and a function that waits for the screen draw phase end.
+So your program's main() will probably look like this:
+
+    while (true) {
+      SMS_waitForVBlank();
+      // you change the contents of the screen here...
+      // ... then you do your game logic here
+    }
+
+note: the function
+
+    SMS_waitForVBlank (void);
+
+will work only when vBlank interrupt is on, which happens when you turn on the screen with SMSlib, otherwise it will turn into a endless (and hopeless) loop, and your program will be stuck.
+
+### Using sprites
+
+SMSlib will handle sprite using a small temporary area so that it will be possible for you to define how sprites will appear in the next frame without changing the SAT contents (and thus affecting the sprite on screen in the current frame). So, in each frame, you have to declare you're going to list all the sprites one after another, front to back, with the function
+
+    SMS_initSprites (void)
+
+each sprite can be added both using
+
+    SMS_addSprite (unsigned char x, unsigned char y, unsigned char tile)
+
+which doesn't perform any clipping, or
+
+    SMS_addSpriteClipping (int x, int y, unsigned char tile)
+
+which performs clipping (no sprite falling *completely* outside the viewport will be placed on screen) according to the viewport definition you can issue (and re-issue whenever you want) using the function
+
+    SMS_setClippingWindow (unsigned char x0, unsigned char y0, unsigned char x1, unsigned char y1)
+
+note that both functions to add a sprite return a boolean. This indicates if the sprite has been added or not (clipped, no more sprites available)
+
