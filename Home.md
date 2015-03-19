@@ -87,3 +87,19 @@ which performs clipping (no sprite falling *completely* outside the viewport wil
 
 note that both functions to add a sprite return a boolean. This indicates if the sprite has been added or not (clipped, no more sprites available)
 
+Done with sprites, you've got to issue
+
+    SMS_finalizeSprites (void)
+
+because we need to know we're not going to declare more sprites.
+All this, as said, will create a temporary copy of the SAT that you'll use the next frame. So you'll probably call the
+
+    SMS_copySpritestoSAT (void)
+
+function in your while loop right after the vBlank starts.
+
+Note: sprites can only use the tiles defined in either half of the VRAM. You can choose if you're going to use tiles 0-255 or tiles 256-511 (or, better, tiles from 256 to 447 since PNT and SAT are over tiles 448-511) using the function
+
+    SMS_useFirstHalfTilesforSprites (bool usefirsthalf)
+
+that you would probably call just once in the beginning of your program. If you don't do that, sprites will be referring to tiles in the second part of VRAM.
