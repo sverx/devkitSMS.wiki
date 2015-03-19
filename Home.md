@@ -1,7 +1,7 @@
 ## Welcome to the devkitSMS wiki!
 ## How devkitSMS/SMSlib works. A small journey into functions and functionalities.
 
-# (short) Introduction
+### (short) Introduction
 The SEGA Master System and its portable brother, the SEGA Game Gear, are 8-bit machines powered by two hearts.
 One heart is the Zilog Z80 processor, while the other is a custom graphic chip (derived from the Texas Instruments TMS9918) that handles everything that's on-screen: it's called the 'Video Display Processor', or VDP for short. (Different Master System models can have different VDP revisions with different features, and the Game Gear one also has few differences. But as long as we're concerned we can consider them all equal, there will be a special note when necessary.)
 
