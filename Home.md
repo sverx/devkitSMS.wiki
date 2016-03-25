@@ -35,7 +35,6 @@ or you can use this to load a rectangular area that fills a part of the screen o
 
 also, you can manipulate the map directly using the following
 
-    SMS_setTileatXY (unsigned char x, unsigned char y, unsigned int tile)
     SMS_setNextTileatXY (unsigned char x, unsigned char y)
     SMS_setTile (unsigned int tile)
 
@@ -63,10 +62,12 @@ of course you might want to (re)define a single color. You could then use
     SMS_setBGPaletteColor (unsigned char entry, unsigned char color)
     SMS_setSpritePaletteColor (unsigned char entry, unsigned char color)
 
-and the following functions will scroll the background horizontally and/or vertically (yes, the VDP can do that!)
+and the following functions will scroll the background horizontally and/or vertically (yes, the VDP can do that!).
 
-    SMS_setBGScrollX (int scrollX)
-    SMS_setBGScrollY (int scrollY)
+    SMS_setBGScrollX (unsigned char scrollX)
+    SMS_setBGScrollY (unsigned char scrollY)
+
+(since the tilemap is 256x224, vertical scrolling wraps at 224th pixel)
 
 ### How to sync with screen / a.k.a. "Your endless 'while' loop"
 
@@ -114,7 +115,7 @@ Note: sprites can only use the tiles defined in either half of the VRAM. You can
 
     SMS_useFirstHalfTilesforSprites (bool usefirsthalf)
 
-that you would probably call just once in the beginning of your program. If you don't do that, sprites will be referring to tiles in the second part of VRAM.
+that you would probably call just once in the beginning of your program. If you never call that function, sprites will be referring to tiles in the second part of VRAM, as this is the library default.
 
 ### Reading input
 
@@ -158,4 +159,4 @@ again, you have to bit-compare the returned values with the handy defines
     #define PORT_A_MD_KEY_A         0x0010
     #define PORT_A_MD_KEY_START     0x0020
 
-(support for a second Genesis/MegaDrive pad in port B is still missing)
+(Genesis/MegaDrive pad is no longer enabled by default, and support for a second Genesis/MegaDrive pad in port B is still missing)
