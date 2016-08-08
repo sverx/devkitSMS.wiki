@@ -119,7 +119,7 @@ that you would probably call just once in the beginning of your program. If you 
 
 ### Reading input
 
-Attached to your Master System you've got one (or possibly two) controllers. The library will poll the state of the keys as long as the screen is on, and you can easily check the states of the keys by using the four functions
+Attached to your Master System you've got one (or possibly two) controllers. The library will poll the state of the keys once per frame even when the screen isn't on, and you can easily check the keys by using the four functions
 
     SMS_getKeysStatus (void)
     SMS_getKeysPressed (void)
