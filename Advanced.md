@@ -21,24 +21,70 @@ which are respectively the 8x8 pixels sprites (the default mode), the 8x16 pixel
 SMSlib also supports reserving sprites for later use and updating of the sprites which have been already declared, using:
 
     signed char SMS_reserveSprite (void);
+
+to reserve a sprite for later use (the returned value is the sprite 'handle', or if it's negative it means there are no more available sprites)
+
     void SMS_updateSpritePosition (signed char sprite, unsigned char x, unsigned char y);
+
+to 'move' a sprite to a different position
+
     void SMS_updateSpriteImage (signed char sprite, unsigned char image);
+
+to change the image used by the sprite
+
     void SMS_hideSprite (signed char sprite);
 
-(to do)
+to hide the sprite so that it doesn't appear on screen.
+These functions should be used with the standard function. In particular I mean you should anyway use SMS_copySpritestoSAT to flush your RAM copy of the SAT into the VRAM to update what will appear in the next screen frame.
 
 ### SRAM
 
+Game cartridges, alongside game's ROM, can contain a (small) amount of RAM, whose contents will be held in place by a battery, making it non-volatile. This is called SRAM. You can activate that by using the macro:
+
     SMS_enableSRAM();
+
+if the SRAM is 16 KB (or smaller) - or using the macro:
+
     SMS_enableSRAMBank(n);
+
+if the SRAM is 32 KB (in this case _n_ should be **0** to access first half and **1** to access second half)
+Then, to read from and write to SRAM, you can simply access the SMS_SRAM[] array just like any normal unsigned char array, or using its address for your own SRAM variables. I wrote a simple example about accessing/using SRAM in this slightly better fashion, it's [here](http://www.smspower.org/forums/16013-DevkitSMSSMSlibMissingRequestingFeatures#91899).
+
+When done, you should unlink SRAM using the macro:
+
     SMS_disableSRAM();
 
-(to do)
+so to restore normal ROM mapping operations, which won't work when SRAM is enabled.
 
 ### Pause key
 
-(to do)
+To query if the PAUSE key on the console has been pressed since last check, you can use the provided function:
+
+    SMS_queryPauseRequested (void);
+
+which will return a boolean. If it's the case, you can trigger your own routine to handle the event, as the PAUSE key doesn't trigger any specific action by itself (it doesn't stop the program or mute the audio or whatever).
+Then, you should reset the request using:
+
+    SMS_resetPauseRequest (void);
+
+to acknowledge that it has been serviced.
 
 ### Line IRQ
 
-(to do)
+The VDP can automatically trigger your function when the screen vertical raster reaches a specific scanline, and then again each time that the same number of scanlines are processed. You can link your function's address using:
+
+    SMS_setLineInterruptHandler (void (*theHandlerFunction)(void));
+
+and set on which scanline the triggers happen using:
+
+    SMS_setLineCounter (unsigned char count);
+
+Nothing will anyway happen until you activate the VDP trigger using the macro:
+
+    SMS_enableLineInterrupt();
+
+and you can suspend the trigger using the macro:
+
+    SMS_disableLineInterrupt();
+
+which you may want to call inside your own handler, to avoid the repeated function calls.
