@@ -98,7 +98,7 @@ which performs clipping (no sprite falling *completely* outside the viewport wil
 
     SMS_setClippingWindow (unsigned char x0, unsigned char y0, unsigned char x1, unsigned char y1)
 
-note that both functions to add a sprite return a boolean. This indicates if the sprite has been added or not (clipped, no more sprites available)
+note that both functions to add a sprite return a signed char: this is the sprite 'handle', or if it's negative the sprite hasn't been added (because it has been clipped, or because there are no more sprites available)
 
 Done with sprites, you've got to issue
 
