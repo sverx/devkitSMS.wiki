@@ -48,8 +48,9 @@ if the SRAM is 16 KB (or smaller) or using the macro:
 
     SMS_enableSRAMBank(n);
 
-if the SRAM is 32 KB (in this case _n_ should be **0** to access first half and **1** to access second half)
-Then, to read from and write to SRAM, you can simply access the unsigned char SMS_SRAM[] array, or use its address for your own SRAM-based variables. A simple example about accessing/using SRAM in this slightly better fashion it's [here](http://www.smspower.org/forums/16013-DevkitSMSSMSlibMissingRequestingFeatures#91899).
+if the SRAM is 32 KB (in this case _n_ should be **0** to access first half and **1** to access second half).
+
+Then, to read from and write to SRAM, you can simply access the _unsigned char SMS_SRAM[ ]_ array, or use its address for your own SRAM-based variables. A simple example about accessing/using SRAM in this slightly better fashion it's [here](http://www.smspower.org/forums/16013-DevkitSMSSMSlibMissingRequestingFeatures#91899).
 
 When done, you must unlink SRAM using the macro:
 
@@ -63,7 +64,8 @@ To query if the PAUSE key on the console has been pressed since last check, you 
 
     _Bool SMS_queryPauseRequested (void);
 
-which will return a boolean. If it's the case, you can trigger your own routine to handle the event, as the PAUSE key doesn't trigger any specific action by itself (it doesn't stop the program or mute the audio or whatever).
+which will return a boolean indicating if a PAUSE request is pending. If it's the case, you can trigger your own routine to handle the event, as the PAUSE key doesn't trigger any specific action by itself (it doesn't stop the program or mute the audio or whatever).
+
 Then, you should reset the request using:
 
     void SMS_resetPauseRequest (void);
@@ -73,6 +75,7 @@ to acknowledge that it has been serviced.
 ### Line IRQ
 
 The VDP can automatically trigger one of your own functions when the screen vertical raster reaches a specific scanline, and then again each time that the same number of scanlines are processed.
+
 To do so, you should link your own function's address using:
 
     void SMS_setLineInterruptHandler (void (*theHandlerFunction)(void));
@@ -90,3 +93,4 @@ and you can of course deactivate the VDP trigger using the macro:
     SMS_disableLineInterrupt();
 
 which you may also want to call inside your own handler function, to avoid the repeated calls.
+A simple example (with source code) about using line IRQ (and the pause key functions) it's [here] (http://www.smspower.org/forums/download.php?id=7465).
