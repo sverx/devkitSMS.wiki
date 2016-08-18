@@ -38,6 +38,30 @@ to change the image used by the sprite, and
 to hide the sprite so that it doesn't appear on screen.
 These functions should be used with the standard function. In particular I mean you should use SMS_copySpritestoSAT to flush your RAM copy of the SAT into the VRAM to update what will appear in the next screen frame.
 
+### Advanced palette handling functions
+
+Besides the standard functions to load a palette (or to set a single entry of a palette), a few advanced functions are available. For instance you can quickly set all the colors in a palette to zero (black) using either of these:
+
+    void SMS_zeroBGPalette (void);
+    void SMS_zeroSpritePalette (void);
+
+or you can easily load a dimmed version of a palette using either of these:
+
+    void SMS_loadBGPaletteHalfBrightness (void *palette);
+    void SMS_loadSpritePaletteHalfBrightness (void *palette);
+
+When you need to change only a part of a palette instead, you could use the following (fast) functions.
+To set from which entry of which palette you'll start updating the colors, you'll use either the macros:
+
+    SMS_setNextBGColoratIndex(i);
+    SMS_setNextSpriteColoratIndex(i);
+
+and then call the following function once for each entry you want to update, as the index will automatically move to the next entry after each write:
+
+    void SMS_setColor (unsigned char color);
+
+These functions are especially useful for palette cycling effects.
+
 ### SRAM
 
 Game cartridges can contain a (small) amount of RAM whose contents will be held in place by a battery making it non-volatile. This is commonly called SRAM. You can activate that memory by using the macro:
