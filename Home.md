@@ -100,16 +100,15 @@ which performs clipping (no sprite falling *completely* outside the viewport wil
 
 note that both functions to add a sprite return a signed char: this is the sprite 'handle', or if it's negative the sprite hasn't been added (because it has been clipped, or because there are no more sprites available)
 
-Done with sprites, you've got to issue
+Also, if you need to place two sprites side-by-side, there's the fast and handy
 
-    SMS_finalizeSprites (void)
+    SMS_addTwoAdjoiningSprites (unsigned char x, unsigned char y, unsigned char tile)
 
-because we need to know we're not going to declare more sprites.
-All this, as said, will create a temporary copy of the SAT that you'll use the next frame. So you'll probably call the
+Done with sprites, we'll have a temporary copy of the SAT that will be needed the next frame. So you'll have to call the
 
     SMS_copySpritestoSAT (void)
 
-function in your while loop right after the vBlank starts.
+function in your while loop, likely right after the vBlank starts.
 
 Note: sprites can only use the tiles defined in either half of the VRAM. You can choose if you're going to use tiles 0-255 or tiles 256-511 (or, better, tiles from 256 to 447 since PNT and SAT are over tiles 448-511) using the function
 
