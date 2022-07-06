@@ -1,6 +1,6 @@
 ### Sprite size / sprite zoom
 
-The SEGA Master System (and the SEGA Game Gear) VDP supports both 8x8 pixels and 8x16 pixels sprites, even if it's done through a global setting, thus making it possible to have only sprites of either size at a given time. Also, the VDP supports sprite zooming, again globally: when zoom is active, each pixel in the sprite will be doubled both in horizontal and vertical directions making the sprite twice its original sizes, so these sprites will take 16x16 pixels or 16x32 pixels respectively.
+The SEGA Master System (and the SEGA Game Gear) VDP supports both 8×8 pixels and 8×16 pixels sprites, even if it's done through a global setting, thus making it possible to have only sprites of either size at a given time. Also, the VDP supports sprite zooming, again globally: when zoom is active, each pixel in the sprite will be doubled both in horizontal and vertical directions making the sprite twice its original sizes, so these sprites will take 16x16 pixels or 16x32 pixels respectively.
 SMSlib supports all these 4 total possible modes, and you can select the desired one using:
 
     void SMS_setSpriteMode (unsigned char mode);
@@ -12,9 +12,13 @@ where _mode_ can be one of the following:
     SPRITEMODE_ZOOMED
     SPRITEMODE_TALL_ZOOMED
 
-which are respectively the 8x8 pixels sprites (default mode), the 8x16 pixels mode, and the two previous modes, 'zoomed'. BTW be aware that zooming isn't supported by the Genesis/MegaDrive when in SMS mode, and sadly there's also a bug the Master System's first revision which affects the zooming of (some of) the sprites. In Charles MacDonald's own words:
+which are respectively the 8×8 pixels sprites (default mode), the 8×16 pixels mode, and the two previous modes, 'zoomed'.
+
+**NOTE**: be very aware that sprite zooming isn't supported on the Genesis/MegaDrive when in SMS mode, and sadly it's even not really fully supported by the Master System's first revision VDP either. The only way to have (at least a few) correctly zoomed sprites on screen with it is to make sure that there are only up to 4 visible sprites on a scanline and at least other 4 transparent sprites on the same scanlines. In Charles MacDonald's own words:
 
 > There is a bug in how the original SMS VDP processes zoomed sprites compared to the SMS 2 and GG VDP; it will only allow the first four sprites of the eight shown on a scanline to be zoomed horizontally and vertically, and the remaining four will be zoomed vertically. The SMS 2 and GG allow all eight sprites to be zoomed in both directions.
+
+On the second revision VDP (newer SMS and all the SMS II) and on the Game Gear instead the sprite zoom feature is fully supported and functional.
 
 ### Updating Sprites
 
