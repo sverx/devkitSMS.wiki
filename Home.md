@@ -80,9 +80,9 @@ In your code you'll want to sync what's going on in the game with the screen ref
 So your program's main() will probably look like this:
 
     while (true) {
+      // do your game logic here...
       SMS_waitForVBlank();
-      // you change the contents of the screen here...
-      // ... then you do your game logic here
+      // ... then change the contents of the screen here
     }
 
 ### Using sprites
