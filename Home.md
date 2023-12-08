@@ -121,6 +121,9 @@ Note: sprites can only use the tiles defined in either half of the VRAM. You can
 
 that you would probably call just once in the beginning of your program. If you never call that function, sprites will be referring to tiles in the second part of VRAM, as this is the library default.
 
+![VRAM](https://github.com/sverx/devkitSMS/assets/6738932/2aa4a469-8429-4f9e-b864-0598cb9f2eac)
+
+
 ### Reading input
 
 Attached to your Master System you've got one (or possibly two) controllers. The library will poll the state of the keys once per frame even when the screen isn't on, and you can easily check the keys by using the four functions
