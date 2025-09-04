@@ -121,4 +121,4 @@ and you can of course deactivate the VDP trigger using the macro:
     SMS_disableLineInterrupt();
 
 which you may also want to call inside your own handler function, to avoid the repeated calls.
-A simple example (with source code) about using line IRQ (and the pause key functions) it's [here] (http://www.smspower.org/forums/download.php?id=7465).
+A simple example (with source code) about using line IRQ (and the pause key functions) it's [here](http://www.smspower.org/forums/download.php?id=7465).
